@@ -1,0 +1,424 @@
+{
+ "kit": {
+  "theme": "mpc-red",
+  "accent": "ffec409a"
+ },
+ "qlinkGroups": "rows",
+ "pages": [
+  {
+   "name": "SEQ",
+   "controls": [
+    {
+     "param": "Steps",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Rate",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Swing",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Chance",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Nudge",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Random Pitch",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Tighten",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Choke",
+     "widget": "switch"
+    },
+    {
+     "param": "Glitch",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Density",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Time Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Key",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Roll",
+     "widget": "switch"
+    },
+    {
+     "param": "Re-Roll",
+     "widget": "switch"
+    },
+    {
+     "param": "Master",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Dry Level",
+     "widget": "knob",
+     "polarity": "unipolar"
+    }
+   ]
+  },
+  {
+   "name": "SLICE",
+   "controls": [
+    {
+     "param": "Slice Mode",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Sensitivity",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Slice Count",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Grid",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Loop A Sound",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop B Sound",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop C Sound",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop D Sound",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "View Loop",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Low Cut",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Glue",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Preset",
+     "widget": "knob",
+     "polarity": "unipolar"
+    }
+   ]
+  },
+  {
+   "name": "LOOPS",
+   "controls": [
+    {
+     "param": "Loop A On",
+     "widget": "switch"
+    },
+    {
+     "param": "Loop A Gain",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop A Beats",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop A Pitch",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Loop B On",
+     "widget": "switch"
+    },
+    {
+     "param": "Loop B Gain",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop B Beats",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop B Pitch",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Loop C On",
+     "widget": "switch"
+    },
+    {
+     "param": "Loop C Gain",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop C Beats",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop C Pitch",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Loop D On",
+     "widget": "switch"
+    },
+    {
+     "param": "Loop D Gain",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop D Beats",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Loop D Pitch",
+     "widget": "knob",
+     "polarity": "bipolar"
+    }
+   ]
+  },
+  {
+   "name": "BUS A",
+   "controls": [
+    {
+     "param": "Bus A Drive",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Crush",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Filter",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Bus A Cutoff",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Resonance",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Delay",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Delay Feedback",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Delay Time",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Bus A Reverb",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus A Level",
+     "widget": "knob",
+     "polarity": "unipolar"
+    }
+   ]
+  },
+  {
+   "name": "BUS B",
+   "controls": [
+    {
+     "param": "Bus B Drive",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Crush",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Filter",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Bus B Cutoff",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Resonance",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Delay",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Delay Feedback",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Delay Time",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Bus B Reverb",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Bus B Level",
+     "widget": "knob",
+     "polarity": "unipolar"
+    }
+   ]
+  },
+  {
+   "name": "STEP",
+   "controls": [
+    {
+     "param": "Edit Step",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Step On",
+     "widget": "switch"
+    },
+    {
+     "param": "Step Loop",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Step Slice",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Step Ratchet",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Step Pitch",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Step Reverse",
+     "widget": "switch"
+    },
+    {
+     "param": "Step Fade",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Step Split",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Step Bus",
+     "widget": "knob",
+     "overlay": "menu"
+    },
+    {
+     "param": "Step Lock",
+     "widget": "switch"
+    },
+    {
+     "param": "Step Velocity",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "XY Strip",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Strip Path",
+     "widget": "knob",
+     "overlay": "menu"
+    }
+   ]
+  }
+ ],
+ "style": {
+  "background": "ff12142c",
+  "text": "fff0f0ff",
+  "muted": "ffa0a8d8"
+ }
+}
