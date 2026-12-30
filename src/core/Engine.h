@@ -31,6 +31,9 @@ struct Sequence {
     void set(int i, const Step& s) { steps[i].store(s.pack(), std::memory_order_relaxed); }
 };
 
+// What a pad corner does to the slice (or to the running sequence) while the pad is held
+enum PadFx { fxNone = 0, fxRoll, fxReverse, fxOctUp, fxOctDown, fxBusA, fxBusB, kNumPadFx };
+
 class Engine {
 public:
     Sequence seq;
@@ -57,27 +60,53 @@ public:
         hpL.reset(); hpR.reset();
     }
 
-    void noteOn(int note, float vel) {
+    void noteOn(int note, float vel, int ch = 0) {
+        Hold& h = holds[ch & 15]; h.held = true; h.note = note; h.vel = vel; armRoll(h);
         if (note >= 60) {
-            if (heldCount < 16) held[heldCount++] = note;
+            if (heldCount < 16) { heldCh[heldCount] = ch & 15; held[heldCount++] = note; }
             transpose = note - 60;
             if (!seqActive() && !hostPlaying) { beat = 0; lastIdx = -1; }
             seqHeld = true;
-        } else playSliceKey(note, vel);
+        } else playSliceKey(note, vel, ch & 15);
     }
-    void noteOff(int note) {
+    void noteOff(int note, int ch = 0) {
+        if (holds[ch & 15].note == note) holds[ch & 15].held = false;
         if (note >= 60) {
-            for (int i = 0; i < heldCount; ++i) if (held[i] == note) { held[i] = held[--heldCount]; break; }
+            for (int i = 0; i < heldCount; ++i) if (held[i] == note) { held[i] = held[--heldCount]; heldCh[i] = heldCh[heldCount]; break; }
             if (heldCount > 0) transpose = held[heldCount - 1] - 60; else seqHeld = false;
         } else for (auto& v : voices) if (v.active && v.keyNote == note) v.releasing = true;
     }
-    void allNotesOff() { heldCount = 0; seqHeld = false; for (auto& v : voices) v.releasing = true; }
+    void allNotesOff() { for (auto& h : holds) h.held = false; heldCount = 0; seqHeld = false; for (auto& v : voices) v.releasing = true; }
     void setTransport(bool playing, double ppq, double bpmIn) {
         if (bpmIn > 20 && bpmIn < 400) bpm = bpmIn;
         if (playing && !hostPlaying) lastIdx = -1;
         hostPlaying = playing; if (playing) beat = ppq;
     }
     double getBpm() const { return bpm; }
+    bool holding(int ch) const { return holds[ch & 15].held; }
+    double getBeat() const { return beat; }
+    bool running() const { return seqActive(); }
+
+    // ---- pad corners and the mod matrix (1.1). At their defaults the engine plays exactly as it did in 1.0. ----
+    void setRollBeats(double b) { rollBeats = b; }
+    void setPadFx(int ch, int fx, bool strike = false) {
+        Hold& h = holds[ch & 15]; if (h.fx == fx) return;
+        h.fx = fx; if (fx == fxRoll) armRoll(h);
+        const bool back = fx == fxReverse; bool playing = false;
+        for (auto& v : voices) if (v.active && !v.releasing && v.keyNote >= 0 && v.ch == (ch & 15)) {
+            // turned round so early that there is hardly anything to play back: let it strike again from the other end
+            if (back != (v.rev != v.baseRev) && v.played > (long long)(0.03f * sr) && v.pos < 0.1 * sr) { v.releasing = true; v.fadeOutLen = 0.004f * sr; continue; }
+            applyFx(v, fx); playing = true;
+        }
+        // the finger slid into another corner after the slice had ended: strike it again, the new way
+        if (strike && !playing && h.held && h.note < 60 && fx != fxRoll) playSliceKey(h.note, h.vel, ch & 15);
+    }
+    void setModPitch(float semis) {
+        if (std::fabs(semis - modSemis) < 1e-4f) return;
+        modSemis = semis; for (auto& v : voices) if (v.active) retune(v);
+    }
+    void setModSlice(float shift) { modSlice = shift; }      // -1..1: how far round the loop the sequence reaches for its slices
+    void setModGain(float g) { gainTo = g; }
 
     // Map flat slice index (keyboard) -> (loop, slice)
     bool flatSlice(int flat, int& loopOut, int& sliceOut) const {
@@ -102,6 +131,7 @@ private:
         int loopIdx = 0, keyNote = -1; double pos = 0, start = 0, end = 0; float rate = 1, pitchRatio = 1, timeRatio = 1;
         bool rev = false, stretch = false, seqVoice = false; float gain = 1, env = 0, fadeOutLen = 0;
         int gate = 0, age = 0, busId = 0; long long played = 0;
+        int ch = -1, baseBus = 0; bool baseRev = false; float basePitch = 1, srRatio = 1, semis = 0;      // for pad corners
         int ratchetLeft = 0, ratchetInterval = 0, ratchetCounter = 0; int ratchetGate = 0;
         double gPos[2]{}, gStart[2]{}; float gAge[2]{0.f, 0.5f};
     };
@@ -118,6 +148,9 @@ private:
     Bus bus[2];
     float sr = 44100.f; double bpm = 120.0, beat = 0;
     bool hostPlaying = false, seqHeld = false, wasActive = false;
+    struct Hold { bool held = false; int note = -1, fx = fxNone; float vel = 0; double wait = 0; long long grid = 0; };
+    Hold holds[16];                                          // one per MIDI channel: with MPE every pad has its own
+    int heldCh[16]{}; double rollBeats = 0.25; float modSemis = 0, modSlice = 0, gainNow = 1, gainTo = 1;
     int held[16]{}, heldCount = 0, transpose = 0;
     long long lastIdx = -1; int voiceAge = 0;
     struct Pending { int delay = -1; Step st; int stepSamples = 0; };
@@ -135,11 +168,44 @@ private:
         if (!v) { v = &voices[0]; for (auto& c : voices) if (c.age < v->age) v = &c; }
         return *v;
     }
-    void startSlice(const Step& st, int stepSamples, bool seqVoice, int keyNote, float vel);
-    void playSliceKey(int note, float vel) {
+    Voice* startSlice(const Step& st, int stepSamples, bool seqVoice, int keyNote, float vel);
+    void armRoll(Hold& h) { h.wait = rollBeats * 60.0 / bpm * sr; h.grid = (long long)std::floor(beat / rollBeats + 0.35); }
+    void retune(Voice& v) {
+        const float s = v.semis + modSemis;
+        v.pitchRatio = s == 0 ? v.basePitch : v.basePitch * std::exp2(s / 12.f);
+        if (!v.stretch) v.rate = v.timeRatio * v.pitchRatio * v.srRatio;
+    }
+    void applyFx(Voice& v, int fx) {
+        const bool rev = v.baseRev != (fx == fxReverse);
+        if (rev != v.rev) {
+            const double len = v.end - v.start;
+            // turned round while it plays: carry on from the same spot. Just struck: play it from the other end.
+            if (v.played > (long long)(0.03f * sr)) {
+                v.pos = std::max(0.0, len - 1 - v.pos);
+                for (int g = 0; g < 2; ++g) { v.gStart[g] = std::max(0.0, len - 1 - v.gStart[g] - v.gPos[g]); v.gPos[g] = 0; }
+            } else { v.pos = 0; for (int g = 0; g < 2; ++g) v.gStart[g] = v.gPos[g] = 0; }
+            v.rev = rev;
+        }
+        v.busId = fx == fxBusA ? 1 : fx == fxBusB ? 2 : v.baseBus;
+        const float s = fx == fxOctUp ? 12.f : fx == fxOctDown ? -12.f : 0.f;
+        if (s != v.semis) { v.semis = s; retune(v); }
+    }
+    void playSliceKey(int note, float vel, int ch) {
         int l, s; if (!flatSlice(note - 36, l, s) || note < 36) return;
         Step st; st.on = true; st.loop = l; st.slice = s; st.vel = vel;
-        startSlice(st, int(sr * 30), false, note, vel);
+        if (Voice* v = startSlice(st, int(sr * 30), false, note, vel)) { v->ch = ch; if (holds[ch].fx != fxNone) applyFx(*v, holds[ch].fx); }
+    }
+    // a held pad in a Roll corner strikes its slice again and again, on the beat while the MPC plays
+    void rollHolds() {
+        for (int c = 0; c < 16; ++c) {
+            Hold& h = holds[c]; if (!h.held || h.fx != fxRoll || h.note >= 60) continue;
+            bool hit;
+            if (hostPlaying) { const long long g = (long long)std::floor(beat / rollBeats); hit = g > h.grid || g < h.grid - 1; if (hit) h.grid = g; }
+            else { hit = (h.wait -= 1.0) <= 0; if (hit) h.wait += rollBeats * 60.0 / bpm * sr; }
+            if (!hit) continue;
+            for (auto& v : voices) if (v.active && !v.releasing && v.keyNote >= 0 && v.ch == c) { v.releasing = true; v.fadeOutLen = 0.004f * sr; }
+            playSliceKey(h.note, h.vel, c);
+        }
     }
     inline float readLoop(const Loop& lp, double p, int ch) const {
         int i = int(p); if (i < 0 || i + 1 >= lp.length()) return 0.f;
@@ -149,10 +215,11 @@ private:
 };
 
 // =====================================================================================
-inline void Engine::startSlice(const Step& st, int stepSamples, bool seqVoice, int keyNote, float vel) {
+inline Engine::Voice* Engine::startSlice(const Step& st, int stepSamples, bool seqVoice, int keyNote, float vel) {
     LoopPtr lp = std::atomic_load(&loops[st.loop]);
-    if (!lp || lp->numSlices() == 0 || P(loopIdx(st.loop, lpOn)) < 0.5f) return;
+    if (!lp || lp->numSlices() == 0 || P(loopIdx(st.loop, lpOn)) < 0.5f) return nullptr;
     int s = std::clamp(st.slice, 0, lp->numSlices() - 1);
+    if (seqVoice && modSlice != 0) { const int c = lp->numSlices(); s = (((s + int(std::lround(modSlice * float(c - 1)))) % c) + c) % c; }
     if (seqVoice && P(gChoke) > 0.5f)
         for (auto& v : voices) if (v.active && v.seqVoice) { v.releasing = true; v.fadeOutLen = 0.004f * sr; }
     Voice& v = allocVoice();
@@ -173,6 +240,7 @@ inline void Engine::startSlice(const Step& st, int stepSamples, bool seqVoice, i
     v.rate = v.stretch ? v.timeRatio * srRatio : v.timeRatio * v.pitchRatio * srRatio;
     v.gain = vel * st.vel * P(loopIdx(st.loop, lpGain)) * 1.1f;
     v.busId = st.bus; v.age = ++voiceAge;
+    v.baseBus = st.bus; v.baseRev = st.reverse; v.basePitch = v.pitchRatio; v.srRatio = srRatio; if (modSemis != 0) retune(v);
     // gate: slice natural length (in output samples) limited by tighten
     double natural = (b - a) / v.rate;
     int gate = int(natural);
@@ -189,6 +257,7 @@ inline void Engine::startSlice(const Step& st, int stepSamples, bool seqVoice, i
     v.fadeOutLen = std::max(0.003f * sr, st.fade * v.gate * 0.9f);
     v.env = st.fade > 0.05f ? 0.f : 1.f;
     lastLoop.store(st.loop); lastSlice.store(s); triggerCount.fetch_add(1);
+    return &v;
 }
 
 inline void Engine::roll(uint32_t seed, bool keepLocks) {
@@ -270,7 +339,10 @@ inline void Engine::process(float* outL, float* outR, int n) {
       if (al >= 0) { Step st; st.on = true; st.loop = al; st.slice = as; startSlice(st, int(sr * 10), false, -2, 0.9f); } }
 
     float pk = 0;
+    bool rolling = false; for (auto& h : holds) rolling |= h.held && h.fx == fxRoll;
+    const float gainInc = (gainTo - gainNow) / float(std::max(n, 1)); const bool gained = gainNow != 1.f || gainTo != 1.f;
     for (int i = 0; i < n; ++i) {
+        if (rolling) rollHolds();
         // ---- sequencer ----
         if (active) {
             long long idx = (long long)std::floor(beat / stepBeats);
@@ -280,6 +352,15 @@ inline void Engine::process(float* outL, float* outR, int n) {
                 int pos = int((idx < 0 ? 0 : idx) % len);
                 curStep.store(pos);
                 Step st = seq.get(pos);
+                if (heldCount > 0) switch (holds[heldCh[heldCount - 1]].fx) {      // the corner of the pad that runs the sequence
+                    case fxRoll:    st.ratchet = std::max(st.ratchet, std::clamp(int(std::lround(stepBeats / rollBeats)), 2, 4)); break;
+                    case fxReverse: st.reverse = !st.reverse; break;
+                    case fxOctUp:   st.pitch += 12; break;
+                    case fxOctDown: st.pitch -= 12; break;
+                    case fxBusA:    st.bus = 1; break;
+                    case fxBusB:    st.bus = 2; break;
+                    default: break;
+                }
                 if (st.on && rng.uni() < chance) {
                     int delay = nudge > 0 ? int(rng.uni() * nudge * 0.03f * sr) : 0;
                     for (auto& p : pend) if (p.delay < 0) { p.delay = delay; p.st = st; p.stepSamples = stepSamples; break; }
@@ -363,6 +444,7 @@ inline void Engine::process(float* outL, float* outR, int n) {
         float thr = 0.5f - glue * 0.35f;
         float gg = glueEnv > thr ? std::pow(thr / glueEnv, glue * 0.6f) : 1.f;
         L *= gg * (1.f + glue * 0.6f) * master; R *= gg * (1.f + glue * 0.6f) * master;
+        if (gained) { gainNow += gainInc; L *= gainNow; R *= gainNow; }
         float p2 = std::max(std::fabs(L), std::fabs(R));
         limEnv = p2 > limEnv ? p2 : p2 + (limEnv - p2) * limRel;
         float lg = limEnv > 0.92f ? 0.92f / limEnv : 1.f;
@@ -371,6 +453,7 @@ inline void Engine::process(float* outL, float* outR, int n) {
         outL[i] = L; outR[i] = R; pk = std::max(pk, p2);
         beat += 1.0 / spb;
     }
+    gainNow = gainTo;
     meter.store(pk);
     if (!active) curStep.store(-1);
     // playhead for GUI: progress of most recent voice in its loop

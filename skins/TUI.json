@@ -6,6 +6,414 @@
       "importFiles": [],
       "localComponentDefinitions": [
         {
+          "key": "cableAmount",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay bipolar"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "knob overlay bipolar"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ffec409a",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 350 80"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "picture",
+                  "type": "Knob",
+                  "data": {
+                    "version": 3,
+                    "knobType": "FilmStrip",
+                    "filmStrip": "cable.png",
+                    "numFrames": 41,
+                    "invert": false,
+                    "dragOrientation": "Horizontal",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 10 350 60"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cableTo",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ffec409a",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 84 84"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "picture",
+                  "type": "Knob",
+                  "data": {
+                    "version": 3,
+                    "knobType": "FilmStrip",
+                    "filmStrip": "dst_icons.png",
+                    "numFrames": 14,
+                    "invert": false,
+                    "dragOrientation": "Vertical",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 84 84"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cableFrom",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ffec409a",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 84 84"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "picture",
+                  "type": "Knob",
+                  "data": {
+                    "version": 3,
+                    "knobType": "FilmStrip",
+                    "filmStrip": "src_icons.png",
+                    "numFrames": 10,
+                    "invert": false,
+                    "dragOrientation": "Vertical",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 84 84"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cornerJob",
+          "value": {
+            "version": 2,
+            "actions": [
+              {
+                "version": 1,
+                "onAction": "Mouse Down",
+                "handler": "Q-Link",
+                "handleName": "Data",
+                "additionalData": ""
+              },
+              {
+                "version": 1,
+                "onAction": "Double Click",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              },
+              {
+                "version": 1,
+                "onAction": "Enter Pressed",
+                "handler": "Show Overlay",
+                "handleName": "Data",
+                "additionalData": "menu overlay"
+              }
+            ],
+            "backgroundData": {
+              "version": 1,
+              "focussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              },
+              "unfocussed": {
+                "version": 1,
+                "colour": "00000000",
+                "image": ""
+              }
+            },
+            "ignoreMousePresses": false,
+            "disableCoarseDataWheel": false,
+            "componentsData": [
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "focus",
+                  "type": "Focus",
+                  "data": {
+                    "version": 1,
+                    "backgroundColour": "19ffffff",
+                    "outlineColour": "ffec409a",
+                    "backgroundInset": 4.0,
+                    "outlineThickness": 1.0
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "WhenFocussed",
+                  "boundsType": "Absolute",
+                  "bounds": "0 0 290 209"
+                }
+              },
+              {
+                "version": 2,
+                "componentData": {
+                  "version": 1,
+                  "name": "picture",
+                  "type": "Knob",
+                  "data": {
+                    "version": 3,
+                    "knobType": "FilmStrip",
+                    "filmStrip": "pad_jobs.png",
+                    "numFrames": 7,
+                    "invert": false,
+                    "dragOrientation": "Vertical",
+                    "handleName": "Data"
+                  }
+                },
+                "handle remapping": {
+                  "version": 1,
+                  "map": []
+                },
+                "bounds": {
+                  "version": 1,
+                  "acceptsHWFocus": "No",
+                  "showWhenDataModelInvalid": "Show",
+                  "whenVisible": "Always",
+                  "boundsType": "Absolute",
+                  "bounds": "35 29 220 150"
+                }
+              }
+            ]
+          }
+        },
+        {
           "key": "sliderWithFocus",
           "value": {
             "version": 2,
@@ -216,7 +624,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffa0a8d8",
+                      "colour": "ffd2d2e0",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -253,7 +661,7 @@
                         "style": "Regular",
                         "height": 30.0
                       },
-                      "colour": "fff0f0ff",
+                      "colour": "ffffffff",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -391,7 +799,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffa0a8d8",
+                      "colour": "ffd2d2e0",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -428,7 +836,7 @@
                         "style": "Regular",
                         "height": 30.0
                       },
-                      "colour": "fff0f0ff",
+                      "colour": "ffffffff",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -531,7 +939,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffa0a8d8",
+                      "colour": "ffd2d2e0",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -568,7 +976,7 @@
                         "style": "Regular",
                         "height": 30.0
                       },
-                      "colour": "fff0f0ff",
+                      "colour": "ffffffff",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -735,7 +1143,7 @@
                         "style": "Regular",
                         "height": 26.0
                       },
-                      "colour": "ffa0a8d8",
+                      "colour": "ffd2d2e0",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -772,7 +1180,7 @@
                         "style": "Regular",
                         "height": 30.0
                       },
-                      "colour": "fff0f0ff",
+                      "colour": "ffffffff",
                       "justification": "left",
                       "case": "Original"
                     },
@@ -1198,6 +1606,344 @@
           "B",
           "C",
           "D"
+        ]
+      },
+      {
+        "key": "Parameter 197",
+        "value": [
+          "Off",
+          "On"
+        ]
+      },
+      {
+        "key": "Parameter 198",
+        "value": [
+          "Hit",
+          "Slide"
+        ]
+      },
+      {
+        "key": "Parameter 199",
+        "value": [
+          "Straight",
+          "Roll",
+          "Reverse",
+          "Octave Up",
+          "Octave Down",
+          "Bus A",
+          "Bus B"
+        ]
+      },
+      {
+        "key": "Parameter 200",
+        "value": [
+          "Straight",
+          "Roll",
+          "Reverse",
+          "Octave Up",
+          "Octave Down",
+          "Bus A",
+          "Bus B"
+        ]
+      },
+      {
+        "key": "Parameter 201",
+        "value": [
+          "Straight",
+          "Roll",
+          "Reverse",
+          "Octave Up",
+          "Octave Down",
+          "Bus A",
+          "Bus B"
+        ]
+      },
+      {
+        "key": "Parameter 202",
+        "value": [
+          "Straight",
+          "Roll",
+          "Reverse",
+          "Octave Up",
+          "Octave Down",
+          "Bus A",
+          "Bus B"
+        ]
+      },
+      {
+        "key": "Parameter 203",
+        "value": [
+          "1/8",
+          "1/8T",
+          "1/16",
+          "1/16T",
+          "1/32",
+          "1/32T"
+        ]
+      },
+      {
+        "key": "Parameter 204",
+        "value": [
+          "Off",
+          "Ready",
+          "Top Left",
+          "Top Right",
+          "Low Left",
+          "Low Right"
+        ]
+      },
+      {
+        "key": "Parameter 208",
+        "value": [
+          "Sine",
+          "Triangle",
+          "Ramp Up",
+          "Ramp Down",
+          "Square",
+          "Random",
+          "Drift"
+        ]
+      },
+      {
+        "key": "Parameter 209",
+        "value": [
+          "1/16",
+          "1/8",
+          "1/4",
+          "1/2",
+          "1 Bar",
+          "2 Bars",
+          "4 Bars",
+          "8 Bars"
+        ]
+      },
+      {
+        "key": "Parameter 210",
+        "value": [
+          "Sine",
+          "Triangle",
+          "Ramp Up",
+          "Ramp Down",
+          "Square",
+          "Random",
+          "Drift"
+        ]
+      },
+      {
+        "key": "Parameter 211",
+        "value": [
+          "1/16",
+          "1/8",
+          "1/4",
+          "1/2",
+          "1 Bar",
+          "2 Bars",
+          "4 Bars",
+          "8 Bars"
+        ]
+      },
+      {
+        "key": "Parameter 212",
+        "value": [
+          "Off",
+          "LFO 1",
+          "LFO 2",
+          "Sequence",
+          "Slice Hit",
+          "Slice Random",
+          "Pad Press",
+          "Pad Left-Right",
+          "Pad Up-Down",
+          "Mod Wheel"
+        ]
+      },
+      {
+        "key": "Parameter 213",
+        "value": [
+          "Off",
+          "Volume",
+          "Pitch",
+          "Slice",
+          "Chance",
+          "Tighten",
+          "Low Cut",
+          "A Drive",
+          "A Crush",
+          "A Cutoff",
+          "A Reverb",
+          "B Cutoff",
+          "B Delay",
+          "B Reverb"
+        ]
+      },
+      {
+        "key": "Parameter 215",
+        "value": [
+          "Off",
+          "LFO 1",
+          "LFO 2",
+          "Sequence",
+          "Slice Hit",
+          "Slice Random",
+          "Pad Press",
+          "Pad Left-Right",
+          "Pad Up-Down",
+          "Mod Wheel"
+        ]
+      },
+      {
+        "key": "Parameter 216",
+        "value": [
+          "Off",
+          "Volume",
+          "Pitch",
+          "Slice",
+          "Chance",
+          "Tighten",
+          "Low Cut",
+          "A Drive",
+          "A Crush",
+          "A Cutoff",
+          "A Reverb",
+          "B Cutoff",
+          "B Delay",
+          "B Reverb"
+        ]
+      },
+      {
+        "key": "Parameter 218",
+        "value": [
+          "Off",
+          "LFO 1",
+          "LFO 2",
+          "Sequence",
+          "Slice Hit",
+          "Slice Random",
+          "Pad Press",
+          "Pad Left-Right",
+          "Pad Up-Down",
+          "Mod Wheel"
+        ]
+      },
+      {
+        "key": "Parameter 219",
+        "value": [
+          "Off",
+          "Volume",
+          "Pitch",
+          "Slice",
+          "Chance",
+          "Tighten",
+          "Low Cut",
+          "A Drive",
+          "A Crush",
+          "A Cutoff",
+          "A Reverb",
+          "B Cutoff",
+          "B Delay",
+          "B Reverb"
+        ]
+      },
+      {
+        "key": "Parameter 221",
+        "value": [
+          "Off",
+          "LFO 1",
+          "LFO 2",
+          "Sequence",
+          "Slice Hit",
+          "Slice Random",
+          "Pad Press",
+          "Pad Left-Right",
+          "Pad Up-Down",
+          "Mod Wheel"
+        ]
+      },
+      {
+        "key": "Parameter 222",
+        "value": [
+          "Off",
+          "Volume",
+          "Pitch",
+          "Slice",
+          "Chance",
+          "Tighten",
+          "Low Cut",
+          "A Drive",
+          "A Crush",
+          "A Cutoff",
+          "A Reverb",
+          "B Cutoff",
+          "B Delay",
+          "B Reverb"
+        ]
+      },
+      {
+        "key": "Parameter 224",
+        "value": [
+          "Off",
+          "LFO 1",
+          "LFO 2",
+          "Sequence",
+          "Slice Hit",
+          "Slice Random",
+          "Pad Press",
+          "Pad Left-Right",
+          "Pad Up-Down",
+          "Mod Wheel"
+        ]
+      },
+      {
+        "key": "Parameter 225",
+        "value": [
+          "Off",
+          "Volume",
+          "Pitch",
+          "Slice",
+          "Chance",
+          "Tighten",
+          "Low Cut",
+          "A Drive",
+          "A Crush",
+          "A Cutoff",
+          "A Reverb",
+          "B Cutoff",
+          "B Delay",
+          "B Reverb"
+        ]
+      },
+      {
+        "key": "Parameter 227",
+        "value": [
+          "Off",
+          "LFO 1",
+          "LFO 2",
+          "Sequence",
+          "Slice Hit",
+          "Slice Random",
+          "Pad Press",
+          "Pad Left-Right",
+          "Pad Up-Down",
+          "Mod Wheel"
+        ]
+      },
+      {
+        "key": "Parameter 228",
+        "value": [
+          "Off",
+          "Volume",
+          "Pitch",
+          "Slice",
+          "Chance",
+          "Tighten",
+          "Low Cut",
+          "A Drive",
+          "A Crush",
+          "A Cutoff",
+          "A Reverb",
+          "B Cutoff",
+          "B Delay",
+          "B Reverb"
         ]
       }
     ],
@@ -24995,13 +25741,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "STEP"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25070,13 +25821,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "SLICE"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25145,13 +25901,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "LOOP"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25220,13 +25981,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "RATCHET"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25295,13 +26061,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "PITCH"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25370,13 +26141,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "SPLIT"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25445,13 +26221,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "BUS"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -25607,13 +26388,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "TAP A STEP TO EDIT IT   Q5 STEP  Q6 SLICE  Q7 LOOP  Q8 RATCHET  Q9 PITCH   PADS C1+ PLAY SLICES   HOLD C3+ = SEQUENCE"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -26161,13 +26947,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "X  BUS A CUTOFF"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -26236,13 +27027,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "Y  BUS B DELAY"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -26311,13 +27107,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "XY STRIP"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -26423,13 +27224,18 @@
                     "case": "Upper Case"
                   },
                   "type": "Text",
-                  "handleName": "Invalid",
+                  "handleName": "Data",
                   "text": "Q1 CUTOFF   Q2 DELAY   Q3 XY STRIP   Q4 PRESET   TOUCH STRIP: Q-LINK MODE"
                 }
               },
               "handle remapping": {
                 "version": 1,
-                "map": []
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 0"
+                  }
+                ]
               },
               "bounds": {
                 "version": 1,
@@ -26457,12 +27263,12 @@
             "focussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_00.png"
             },
             "unfocussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_00.png"
             }
           },
           "ignoreMousePresses": false,
@@ -26494,7 +27300,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 45 278 107"
+                "bounds": "23 84 278 107"
               }
             },
             {
@@ -26523,7 +27329,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "343 84 278 107"
               }
             },
             {
@@ -26552,7 +27358,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "663 84 278 107"
               }
             },
             {
@@ -26581,7 +27387,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "983 84 278 107"
               }
             },
             {
@@ -26610,7 +27416,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "23 218 278 107"
               }
             },
             {
@@ -26639,7 +27445,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "343 218 278 107"
               }
             },
             {
@@ -26668,7 +27474,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "663 218 278 107"
               }
             },
             {
@@ -26697,7 +27503,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "983 218 278 107"
               }
             },
             {
@@ -26726,7 +27532,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "23 352 278 107"
               }
             },
             {
@@ -26755,7 +27561,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "343 352 278 107"
               }
             },
             {
@@ -26784,7 +27590,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 346 278 107"
+                "bounds": "663 352 278 107"
               }
             },
             {
@@ -26813,7 +27619,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 346 278 107"
+                "bounds": "983 352 278 107"
               }
             },
             {
@@ -26842,7 +27648,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 497 278 107"
+                "bounds": "23 486 278 107"
               }
             },
             {
@@ -26871,7 +27677,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 497 278 107"
+                "bounds": "343 486 278 107"
               }
             },
             {
@@ -26900,7 +27706,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 497 278 107"
+                "bounds": "663 486 278 107"
               }
             },
             {
@@ -26929,16 +27735,16 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 497 278 107"
+                "bounds": "983 486 278 107"
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "13 35 1258 127",
-          "13 186 1258 127",
-          "13 336 1258 127",
-          "13 487 1258 127"
+          "13 74 1258 127",
+          "13 208 1258 127",
+          "13 342 1258 127",
+          "13 476 1258 127"
         ]
       },
       {
@@ -26954,12 +27760,12 @@
             "focussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_01.png"
             },
             "unfocussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_01.png"
             }
           },
           "ignoreMousePresses": false,
@@ -26991,7 +27797,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 45 278 107"
+                "bounds": "23 84 278 107"
               }
             },
             {
@@ -27020,7 +27826,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "343 84 278 107"
               }
             },
             {
@@ -27049,7 +27855,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "663 84 278 107"
               }
             },
             {
@@ -27078,7 +27884,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "983 84 278 107"
               }
             },
             {
@@ -27107,7 +27913,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "23 218 278 107"
               }
             },
             {
@@ -27136,7 +27942,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "343 218 278 107"
               }
             },
             {
@@ -27165,7 +27971,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "663 218 278 107"
               }
             },
             {
@@ -27194,7 +28000,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "983 218 278 107"
               }
             },
             {
@@ -27223,7 +28029,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "23 352 278 107"
               }
             },
             {
@@ -27252,7 +28058,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "343 352 278 107"
               }
             },
             {
@@ -27281,7 +28087,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 346 278 107"
+                "bounds": "663 352 278 107"
               }
             },
             {
@@ -27310,15 +28116,15 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 346 278 107"
+                "bounds": "983 352 278 107"
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "13 35 1258 127",
-          "13 186 1258 127",
-          "13 336 1258 127"
+          "13 74 1258 127",
+          "13 208 1258 127",
+          "13 342 1258 127"
         ]
       },
       {
@@ -27334,12 +28140,12 @@
             "focussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_02.png"
             },
             "unfocussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_02.png"
             }
           },
           "ignoreMousePresses": false,
@@ -27371,7 +28177,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 45 278 107"
+                "bounds": "23 84 278 107"
               }
             },
             {
@@ -27400,7 +28206,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "343 84 278 107"
               }
             },
             {
@@ -27429,7 +28235,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "663 84 278 107"
               }
             },
             {
@@ -27458,7 +28264,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "983 84 278 107"
               }
             },
             {
@@ -27487,7 +28293,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "23 218 278 107"
               }
             },
             {
@@ -27516,7 +28322,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "343 218 278 107"
               }
             },
             {
@@ -27545,7 +28351,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "663 218 278 107"
               }
             },
             {
@@ -27574,7 +28380,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "983 218 278 107"
               }
             },
             {
@@ -27603,7 +28409,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "23 352 278 107"
               }
             },
             {
@@ -27632,7 +28438,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "343 352 278 107"
               }
             },
             {
@@ -27661,7 +28467,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 346 278 107"
+                "bounds": "663 352 278 107"
               }
             },
             {
@@ -27690,7 +28496,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 346 278 107"
+                "bounds": "983 352 278 107"
               }
             },
             {
@@ -27719,7 +28525,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 497 278 107"
+                "bounds": "23 486 278 107"
               }
             },
             {
@@ -27748,7 +28554,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 497 278 107"
+                "bounds": "343 486 278 107"
               }
             },
             {
@@ -27777,7 +28583,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 497 278 107"
+                "bounds": "663 486 278 107"
               }
             },
             {
@@ -27806,16 +28612,16 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 497 278 107"
+                "bounds": "983 486 278 107"
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "13 35 1258 127",
-          "13 186 1258 127",
-          "13 336 1258 127",
-          "13 487 1258 127"
+          "13 74 1258 127",
+          "13 208 1258 127",
+          "13 342 1258 127",
+          "13 476 1258 127"
         ]
       },
       {
@@ -27831,12 +28637,12 @@
             "focussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_03.png"
             },
             "unfocussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_03.png"
             }
           },
           "ignoreMousePresses": false,
@@ -27868,7 +28674,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 45 278 107"
+                "bounds": "23 84 278 107"
               }
             },
             {
@@ -27897,7 +28703,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "343 84 278 107"
               }
             },
             {
@@ -27926,7 +28732,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "663 84 278 107"
               }
             },
             {
@@ -27955,7 +28761,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "983 84 278 107"
               }
             },
             {
@@ -27984,7 +28790,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "23 218 278 107"
               }
             },
             {
@@ -28013,7 +28819,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "343 218 278 107"
               }
             },
             {
@@ -28042,7 +28848,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "663 218 278 107"
               }
             },
             {
@@ -28071,7 +28877,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "983 218 278 107"
               }
             },
             {
@@ -28100,7 +28906,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "23 352 278 107"
               }
             },
             {
@@ -28129,15 +28935,15 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "343 352 278 107"
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "13 35 1258 127",
-          "13 186 1258 127",
-          "13 336 618 127"
+          "13 74 1258 127",
+          "13 208 1258 127",
+          "13 342 618 127"
         ]
       },
       {
@@ -28153,12 +28959,12 @@
             "focussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_04.png"
             },
             "unfocussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_04.png"
             }
           },
           "ignoreMousePresses": false,
@@ -28190,7 +28996,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 45 278 107"
+                "bounds": "23 84 278 107"
               }
             },
             {
@@ -28219,7 +29025,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "343 84 278 107"
               }
             },
             {
@@ -28248,7 +29054,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "663 84 278 107"
               }
             },
             {
@@ -28277,7 +29083,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "983 84 278 107"
               }
             },
             {
@@ -28306,7 +29112,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "23 218 278 107"
               }
             },
             {
@@ -28335,7 +29141,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "343 218 278 107"
               }
             },
             {
@@ -28364,7 +29170,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "663 218 278 107"
               }
             },
             {
@@ -28393,7 +29199,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "983 218 278 107"
               }
             },
             {
@@ -28422,7 +29228,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "23 352 278 107"
               }
             },
             {
@@ -28451,15 +29257,15 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "343 352 278 107"
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "13 35 1258 127",
-          "13 186 1258 127",
-          "13 336 618 127"
+          "13 74 1258 127",
+          "13 208 1258 127",
+          "13 342 618 127"
         ]
       },
       {
@@ -28475,12 +29281,12 @@
             "focussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_05.png"
             },
             "unfocussed": {
               "version": 1,
               "colour": "ff12142c",
-              "image": "bg_pages.png"
+              "image": "page_05.png"
             }
           },
           "ignoreMousePresses": false,
@@ -28512,7 +29318,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 45 278 107"
+                "bounds": "23 84 278 107"
               }
             },
             {
@@ -28541,7 +29347,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 45 278 107"
+                "bounds": "343 84 278 107"
               }
             },
             {
@@ -28570,7 +29376,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 45 278 107"
+                "bounds": "663 84 278 107"
               }
             },
             {
@@ -28599,7 +29405,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 45 278 107"
+                "bounds": "983 84 278 107"
               }
             },
             {
@@ -28628,7 +29434,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 196 278 107"
+                "bounds": "23 218 278 107"
               }
             },
             {
@@ -28657,7 +29463,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 196 278 107"
+                "bounds": "343 218 278 107"
               }
             },
             {
@@ -28686,7 +29492,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 196 278 107"
+                "bounds": "663 218 278 107"
               }
             },
             {
@@ -28715,7 +29521,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 196 278 107"
+                "bounds": "983 218 278 107"
               }
             },
             {
@@ -28744,7 +29550,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 346 278 107"
+                "bounds": "23 352 278 107"
               }
             },
             {
@@ -28773,7 +29579,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 346 278 107"
+                "bounds": "343 352 278 107"
               }
             },
             {
@@ -28802,7 +29608,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "663 346 278 107"
+                "bounds": "663 352 278 107"
               }
             },
             {
@@ -28831,7 +29637,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "983 346 278 107"
+                "bounds": "983 352 278 107"
               }
             },
             {
@@ -28860,7 +29666,7 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "23 497 278 107"
+                "bounds": "23 486 278 107"
               }
             },
             {
@@ -28889,17 +29695,1872 @@
                 "showWhenDataModelInvalid": "Hide",
                 "whenVisible": "Always",
                 "boundsType": "Absolute",
-                "bounds": "343 497 278 107"
+                "bounds": "343 486 278 107"
               }
             }
           ]
         },
         "qlinkBoundsData": [
-          "13 35 1258 127",
-          "13 186 1258 127",
-          "13 336 1258 127",
-          "13 487 618 127"
+          "13 74 1258 127",
+          "13 208 1258 127",
+          "13 342 1258 127",
+          "13 476 618 127"
         ]
+      },
+      {
+        "version": 1,
+        "tabName": "PADS",
+        "fnKeyIndex": 5,
+        "fnKeySubIndex": 0,
+        "componentDefinition": {
+          "version": 2,
+          "actions": [],
+          "backgroundData": {
+            "version": 1,
+            "focussed": {
+              "version": 1,
+              "colour": "ff12142c",
+              "image": "page_pads.png"
+            },
+            "unfocussed": {
+              "version": 1,
+              "colour": "ff12142c",
+              "image": "page_pads.png"
+            }
+          },
+          "ignoreMousePresses": false,
+          "disableCoarseDataWheel": false,
+          "componentsData": [
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "pad",
+                "type": "Image",
+                "data": {
+                  "version": 2,
+                  "imageType": "FilmStrip",
+                  "colour": "0",
+                  "image": "pad_corners.png",
+                  "numFrames": 6,
+                  "handleName": "Parameter 204"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": []
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Show",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "15 78 614 452"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Top Left",
+                "type": "cornerJob",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 199"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "27 90 290 209"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Top Right",
+                "type": "cornerJob",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 200"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "327 90 290 209"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Low Left",
+                "type": "cornerJob",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 201"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "27 309 290 209"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Low Right",
+                "type": "cornerJob",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 202"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "327 309 290 209"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Pad X",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 26.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 205"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "158 554 70 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Pad Y",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 26.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 206"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "360 554 70 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Pad Press",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 26.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 207"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "534 554 70 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "MPCe Pads",
+                "type": "toggle",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 197"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "663 84 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Pad Style",
+                "type": "toggle",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 198"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "983 84 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Roll Rate",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 203"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "663 218 278 107"
+              }
+            }
+          ]
+        },
+        "qlinkBoundsData": []
+      },
+      {
+        "version": 1,
+        "tabName": "CABLES",
+        "fnKeyIndex": 5,
+        "fnKeySubIndex": 1,
+        "componentDefinition": {
+          "version": 2,
+          "actions": [],
+          "backgroundData": {
+            "version": 1,
+            "focussed": {
+              "version": 1,
+              "colour": "ff12142c",
+              "image": "page_cables.png"
+            },
+            "unfocussed": {
+              "version": 1,
+              "colour": "ff12142c",
+              "image": "page_cables.png"
+            }
+          },
+          "ignoreMousePresses": false,
+          "disableCoarseDataWheel": false,
+          "componentsData": [
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 1 From",
+                "type": "cableFrom",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 212"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "27 82 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 1 Amount",
+                "type": "cableAmount",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 214"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "149 84 350 80",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 212",
+                  "NonZero/Parameter 213"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 1 To",
+                "type": "cableTo",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 213"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "537 82 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 1 From text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 212"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "29 168 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 1 To text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 213"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "449 168 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 1 Amount text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 28.0
+                    },
+                    "colour": "ffec409a",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 214"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "254 168 140 34",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 212",
+                  "NonZero/Parameter 213"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 2 From",
+                "type": "cableFrom",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 215"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "27 220 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 2 Amount",
+                "type": "cableAmount",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 217"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "149 222 350 80",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 215",
+                  "NonZero/Parameter 216"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 2 To",
+                "type": "cableTo",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 216"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "537 220 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 2 From text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 215"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "29 306 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 2 To text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 216"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "449 306 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 2 Amount text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 28.0
+                    },
+                    "colour": "ffec409a",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 217"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "254 306 140 34",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 215",
+                  "NonZero/Parameter 216"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 3 From",
+                "type": "cableFrom",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 218"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "27 358 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 3 Amount",
+                "type": "cableAmount",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 220"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "149 360 350 80",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 218",
+                  "NonZero/Parameter 219"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 3 To",
+                "type": "cableTo",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 219"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "537 358 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 3 From text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 218"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "29 444 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 3 To text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 219"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "449 444 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 3 Amount text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 28.0
+                    },
+                    "colour": "ffec409a",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 220"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "254 444 140 34",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 218",
+                  "NonZero/Parameter 219"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 4 From",
+                "type": "cableFrom",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 221"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "659 82 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 4 Amount",
+                "type": "cableAmount",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 223"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "781 84 350 80",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 221",
+                  "NonZero/Parameter 222"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 4 To",
+                "type": "cableTo",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 222"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1169 82 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 4 From text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 221"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "661 168 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 4 To text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 222"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1081 168 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 4 Amount text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 28.0
+                    },
+                    "colour": "ffec409a",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 223"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "886 168 140 34",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 221",
+                  "NonZero/Parameter 222"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 5 From",
+                "type": "cableFrom",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 224"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "659 220 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 5 Amount",
+                "type": "cableAmount",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 226"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "781 222 350 80",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 224",
+                  "NonZero/Parameter 225"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 5 To",
+                "type": "cableTo",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 225"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1169 220 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 5 From text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 224"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "661 306 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 5 To text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 225"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1081 306 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 5 Amount text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 28.0
+                    },
+                    "colour": "ffec409a",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 226"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "886 306 140 34",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 224",
+                  "NonZero/Parameter 225"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 6 From",
+                "type": "cableFrom",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 227"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "659 358 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 6 Amount",
+                "type": "cableAmount",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 229"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "781 360 350 80",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 227",
+                  "NonZero/Parameter 228"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 6 To",
+                "type": "cableTo",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 228"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1169 358 84 84"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 6 From text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "left verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 227"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "661 444 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 6 To text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 24.0
+                    },
+                    "colour": "ffffffff",
+                    "justification": "right verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 228"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "1081 444 170 34"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "Cable 6 Amount text",
+                "type": "Label",
+                "data": {
+                  "version": 1,
+                  "textStyle": {
+                    "version": 1,
+                    "font": {
+                      "version": 1,
+                      "name": "Titillium Web",
+                      "style": "SemiBold",
+                      "height": 28.0
+                    },
+                    "colour": "ffec409a",
+                    "justification": "horizontallyCentred verticallyCentred",
+                    "case": "Original"
+                  },
+                  "type": "Value",
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 229"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 2,
+                "acceptsHWFocus": "No",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "886 444 140 34",
+                "additionalInvalidatingHandles": [
+                  "NonZero/Parameter 227",
+                  "NonZero/Parameter 228"
+                ]
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "LFO 1 Shape",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 208"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "23 496 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "LFO 1 Rate",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 209"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "343 496 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "LFO 2 Shape",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 210"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "663 496 278 107"
+              }
+            },
+            {
+              "version": 2,
+              "componentData": {
+                "version": 1,
+                "name": "LFO 2 Rate",
+                "type": "knobUniMenu",
+                "data": {
+                  "version": 1,
+                  "handleName": "Data"
+                }
+              },
+              "handle remapping": {
+                "version": 1,
+                "map": [
+                  {
+                    "key": "Data",
+                    "value": "Parameter 211"
+                  }
+                ]
+              },
+              "bounds": {
+                "version": 1,
+                "acceptsHWFocus": "Yes",
+                "showWhenDataModelInvalid": "Hide",
+                "whenVisible": "Always",
+                "boundsType": "Absolute",
+                "bounds": "983 496 278 107"
+              }
+            }
+          ]
+        },
+        "qlinkBoundsData": []
       }
     ]
   }

@@ -9,11 +9,23 @@ Splinter: slice sequencer. Up to four loops (built-in or WAVs from the drive) ar
 | ![SEQ](previews/Splinter_SEQ.png) | ![SLICE](previews/Splinter_SLICE.png) |
 | ![LOOPS](previews/Splinter_LOOPS.png) | ![BUS_A](previews/Splinter_BUS_A.png) |
 | ![BUS_B](previews/Splinter_BUS_B.png) | ![STEP](previews/Splinter_STEP.png) |
+| ![PADS](previews/Splinter_PADS.png) | ![CABLES](previews/Splinter_CABLES.png) |
 
-## Downloads (version 1.0.0)
+## New in 1.1
 
-- [`ECHOSCAPE-Splinter-v1.0.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Splinter-v1.0.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
-- [`ECHOSCAPE-Splinter-v1.0.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Splinter-v1.0.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
+- **PADS** (F6), for the MPCe pads of the MPC Live III and XL. Off until you switch it on, and the track's MPE must be on too.
+  Each corner of a pad has a job: straight, roll, reverse, octave up, octave down, Bus A or Bus B. On the pads that play
+  single slices (C1 and up) it changes that slice; on the pads that run the sequence (C3 and up) it changes every step.
+  HIT keeps the corner you struck, SLIDE follows your finger.
+- **CABLES** (F6 again): a mod matrix of six patch cables, from two LFOs, the sequence position, each slice hit, a random
+  value per slice, the pads or the mod wheel, to volume, pitch, slice, chance, tighten, low cut and the two buses.
+- With the pads off and no cable plugged in, 1.1 plays 1.0 projects exactly as before.
+- The MPC is told about every value the plugin changes itself, so the screen follows.
+
+## Downloads (MPC 1.1.0, Windows 1.0.0)
+
+- [`ECHOSCAPE-Splinter-v1.1.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Splinter-v1.1.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
+- [`ECHOSCAPE-Splinter-v1.1.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Splinter-v1.1.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
 - [`ECHOSCAPE-Splinter-v1.0.0-Windows-CLAP.zip`](dist/ECHOSCAPE-Splinter-v1.0.0-Windows-CLAP.zip): Windows 64-bit CLAP
 - [`ECHOSCAPE-Splinter-v1.0.0-Windows-VST3.zip`](dist/ECHOSCAPE-Splinter-v1.0.0-Windows-VST3.zip): Windows 64-bit VST3
 

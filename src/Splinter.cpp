@@ -12,9 +12,18 @@
 //     pitch / reverse / fade / split / bus / lock;
 //   * MIDI: pads from C1 (36) play slices; hold C3 (60) or higher to run the sequence (transposed);
 //     the sequence also follows the MPC transport.
+//
+// Added in 1.1:
+//   * MPCe PADS (MPC Live III and XL, off by default): the corner of the pad you hold plays its slice straight, rolled,
+//     reversed or an octave up (each corner can be changed). On the pads that run the sequence it does so to every step.
+//     Hit keeps the corner you struck, Slide follows the finger. The position arrives as MPE, so the track's MPE must be on.
+//   * CABLES: a mod matrix of six patch cables. With no cable plugged in and the pads off, 1.1 plays exactly like 1.0.
+//   * The MPC is told about every value the plugin moves itself, so the pictures follow.
 
 #include "mpc_plugin.h"
 #include "dsp/wav.h"
+#include "dsp/mpe.h"
+#include "mpce_pads.h"
 #include "core/Presets.h"
 #include "PresetLib.h"
 #include "Vis.h"
@@ -37,6 +46,47 @@ constexpr int kWaveCols = 32;
 const char* const kStepSplit[3] = { "Full", "1st Half", "2nd Half" };
 const char* const kStepBus[3] = { "Dry", "Bus A", "Bus B" };
 const char* const kNoteNames[12] = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
+
+// ---- 1.1: pad corners and the mod matrix ----
+const std::vector<std::string> kFxNames { "Straight", "Roll", "Reverse", "Octave Up", "Octave Down", "Bus A", "Bus B" };      // PadFx
+const std::vector<std::string> kRollNames { "1/8", "1/8T", "1/16", "1/16T", "1/32", "1/32T" };
+constexpr double kRollBeats[] { 0.5, 1.0 / 3, 0.25, 1.0 / 6, 0.125, 1.0 / 12 };
+enum Src { kSOff = 0, kSLfo1, kSLfo2, kSSeq, kSHit, kSRandom, kSPress, kSPadX, kSPadY, kSWheel, kNumSrc };
+const std::vector<std::string> kSrcNames { "Off", "LFO 1", "LFO 2", "Sequence", "Slice Hit", "Slice Random", "Pad Press", "Pad Left-Right", "Pad Up-Down", "Mod Wheel" };
+enum Dst { kDOff = 0, kDVolume, kDPitch, kDSlice, kDChance, kDTighten, kDLowCut, kDDriveA, kDCrushA, kDCutA, kDVerbA, kDCutB, kDDelayB, kDVerbB, kNumDst };
+const std::vector<std::string> kDstNames { "Off", "Volume", "Pitch", "Slice", "Chance", "Tighten", "Low Cut", "A Drive", "A Crush", "A Cutoff", "A Reverb", "B Cutoff", "B Delay", "B Reverb" };
+const std::vector<std::string> kLfoShapes { "Sine", "Triangle", "Ramp Up", "Ramp Down", "Square", "Random", "Drift" };
+const std::vector<std::string> kLfoRates { "1/16", "1/8", "1/4", "1/2", "1 Bar", "2 Bars", "4 Bars", "8 Bars" };
+constexpr double kLfoBeats[] { 0.25, 0.5, 1, 2, 4, 8, 16, 32 };
+constexpr int kCables = 6, kModFrames = 32;
+enum PadShow { kShowOff = 0, kShowReady, kShowCorner };
+// the core parameter a target moves, or -1 (Volume, Pitch and Slice have their own way into the engine)
+int coreTarget (int d)
+{
+    switch (d)
+    {
+        case kDChance: return gChance; case kDTighten: return gTighten; case kDLowCut: return gLowCut;
+        case kDDriveA: return busIdx (0, bDrive); case kDCrushA: return busIdx (0, bCrush); case kDCutA: return busIdx (0, bCutoff); case kDVerbA: return busIdx (0, bReverbMix);
+        case kDCutB: return busIdx (1, bCutoff); case kDDelayB: return busIdx (1, bDelayMix); case kDVerbB: return busIdx (1, bReverbMix);
+        default: return -1;
+    }
+}
+float hash01 (int64_t n, uint32_t salt) { uint32_t h = (uint32_t) (n * 2654435761LL) ^ salt; h ^= h >> 15; h *= 2246822519u; h ^= h >> 13; h *= 3266489917u; h ^= h >> 16; return (float) (h >> 8) / 16777215.0f; }
+// An LFO is worked out from the song position alone, so a loop sounds the same every time round. -1..1
+float lfo (int shape, double beats, double ppq, uint32_t salt)
+{
+    const double at = ppq / beats; const int64_t n = (int64_t) std::floor (at); const float x = (float) (at - (double) n);
+    switch (shape)
+    {
+        case 0: return std::sin (x * 6.2831853f);
+        case 1: return x < 0.25f ? 4 * x : x < 0.75f ? 2 - 4 * x : 4 * x - 4;
+        case 2: return 2 * x - 1;
+        case 3: return 1 - 2 * x;
+        case 4: return x < 0.5f ? 1.0f : -1.0f;
+        case 5: return hash01 (n, salt) * 2 - 1;
+        default: { const float a = hash01 (n, salt), b = hash01 (n + 1, salt), e = x * x * (3 - 2 * x); return (a + (b - a) * e) * 2 - 1; }
+    }
+}
 
 int b64val (char c)
 {
@@ -139,11 +189,13 @@ public:
         for (int b = 1; b < vis::Spectrum::kBands; ++b) vis ("vis_spec_" + std::to_string (b + 1), "Vis Spec " + std::to_string (b + 1), 12);
         pVisOut = vis ("vis_out", "Vis Out", 16);
         for (int& v : lastVis) v = -1;
+        addPadsAndCables();
+        moved = std::vector<std::atomic<bool>> ((size_t) numParams());
 
         presets.scan ({ "Splinter Presets" }, { ".splinter" });
         mpc::log ("Splinter: %d preset files", presets.size());
         std::vector<float> init;
-        for (int i = 0; i < numParams(); ++i) init.push_back (get (i));
+        for (int i = 0; i < pPads; ++i) init.push_back (get (i));      // stops before the pads and cables, so a program never switches them
         addProgram ("Init", init);
         applyPresetIndex (0);                              // Riot Chop, so it plays the moment it opens
         {   // ...and load + slice + roll it right now, so the first note already sounds
@@ -160,10 +212,13 @@ public:
             syncEditor();
         }
         worker = std::thread ([this] { workerLoop(); });
+        screen = std::thread ([this] { screenLoop(); });
     }
 
     ~Splinter() override
     {
+        screenQuit.store (true);
+        if (screen.joinable()) screen.join();
         { std::lock_guard<std::mutex> l (wakeMutex); quit = true; }
         wake.notify_all();
         if (worker.joinable()) worker.join();
@@ -179,6 +234,7 @@ public:
     void reset() override
     {
         engine.allNotesOff();
+        mpeIn.reset(); pads.reset(); hitEnv = 0; for (int c = 0; c < 16; ++c) setCorner (c, MpcePads::kNone);
         clock.holdFor (sr, 3.0);
     }
 
@@ -188,25 +244,45 @@ public:
         const int n = ctx.numFrames;
         float* L = ctx.outputs[0];
         float* R = ctx.outputs[1];
+        awake.store (true, std::memory_order_relaxed);
         applyStrip();
         if (editorDirty.exchange (false)) syncEditor();
-        if (getBool (pRoll)) set (pRoll, 0.0f);
-        if (getBool (pReroll)) set (pReroll, 0.0f);
+        if (getBool (pRoll)) mine (pRoll, 0.0f);
+        if (getBool (pReroll)) mine (pReroll, 0.0f);
         for (int i = 0; i < kNumParams; ++i) engine.setParam (i, get (kSl + i));
         const auto& t = ctx.transport;
         engine.setTransport (t.valid && t.playing, t.ppqValid ? t.ppqPos : 0.0, (t.valid && t.tempoValid) ? t.bpm : 120.0);
+        readPads();
+        readCables();
         int pos = 0;
         for (int e = 0; e < ctx.numMidiEvents; ++e)
         {
             const auto& ev = ctx.midi[e];
             const int at = std::clamp (ev.sampleOffset, 0, n);
-            if (at > pos) { engine.process (L + pos, R + pos, at - pos); pos = at; }
-            const int st = ev.data[0] & 0xF0;
-            if (st == 0x90 && ev.data[2] > 0) engine.noteOn (ev.data[1], ev.data[2] / 127.0f);
-            else if (st == 0x80 || st == 0x90) engine.noteOff (ev.data[1]);
-            else if (st == 0xB0 && (ev.data[1] == 120 || ev.data[1] == 123)) engine.allNotesOff();
+            if (at > pos) { render (L + pos, R + pos, at - pos); pos = at; }
+            if (mpeIn.handle (ev))                              // where the finger is and how hard it presses
+            {
+                const int ch = ev.channel();
+                pads.move (ch, mpeIn.settings().isNoteChannel (ch) ? mpeIn.bend (ch) : 0.0f, mpeIn.slide (ch));
+                if (padsOn) followCorner (ch, 0);
+                continue;
+            }
+            const int st = ev.data[0] & 0xF0, ch = ev.data[0] & 0x0F;
+            if (st == 0xB0 && ev.data[1] == 1) wheel = (float) ev.data[2] / 127.0f;
+            else if (st == 0xD0) pressure = (float) ev.data[1] / 127.0f;
+            else if (st == 0xA0) pressure = (float) ev.data[2] / 127.0f;
+            if (st == 0x90 && ev.data[2] > 0)
+            {
+                padCh = ch;
+                if (padsOn) { pads.noteOn (ch); setCorner (ch, pads.cornerOn (ch)); }
+                engine.noteOn (ev.data[1], ev.data[2] / 127.0f, ch);
+            }
+            else if (st == 0x80 || st == 0x90) { engine.noteOff (ev.data[1], ch); if (padsOn && ! engine.holding (ch)) { pads.noteOff (ch); setCorner (ch, MpcePads::kNone); } }
+            else if (st == 0xB0 && (ev.data[1] == 120 || ev.data[1] == 123)) { engine.allNotesOff(); for (int c = 0; c < 16; ++c) { pads.noteOff (c); setCorner (c, MpcePads::kNone); } }
         }
-        if (pos < n) engine.process (L + pos, R + pos, n - pos);
+        if (pos < n) render (L + pos, R + pos, n - pos);
+        if (padsOn) { pads.advance ((float) n / (float) sr); for (int c = 0; c < 16; ++c) followCorner (c, n); }
+        showPads (n);
         for (int i = 0; i < n; ++i) { mOut[0].push (L[i]); mOut[1].push (R[i]); spec.push (L[i], R[i]); }
         if (clock.tick (n)) updateVisuals();
     }
@@ -332,7 +408,7 @@ private:
         info.name = "Splinter";
         info.vendor = "ECHOSCAPE";
         info.uniqueId = MPC_FOURCC ('E', 'S', 'p', 'l');
-        info.version = 1000;
+        info.version = 1100;
         info.isInstrument = true;
         info.numInputs = 0;
         info.numOutputs = 2;
@@ -342,6 +418,144 @@ private:
 
     std::vector<std::unique_ptr<std::string>> strings;
     const char* keep (const std::string& s) { strings.push_back (std::make_unique<std::string> (s)); return strings.back()->c_str(); }
+
+    // ------------------------------------------------------------ 1.1: MPCe pad corners and the mod matrix
+    void addPadsAndCables()
+    {
+        auto show = [&] (mpc::Param p) { p.automatable = false; return addParam (p); };
+        const char* const where[4] = { "Top Left", "Top Right", "Low Left", "Low Right" };
+        const char* const id[4] = { "pad_tl", "pad_tr", "pad_ll", "pad_lr" };
+        const int job[4] = { fxNone, fxRoll, fxReverse, fxOctUp };
+        pPads = addParam (mpc::boolParam ("pads_on", "MPCe Pads", false));
+        pPadStyle = addParam (mpc::choiceParam ("pad_style", "Pad Style", { "Hit", "Slide" }, 0));
+        for (int c = 0; c < 4; ++c) { const int p = addParam (mpc::choiceParam (id[c], where[c], kFxNames, job[c])); if (c == 0) pCorner = p; }
+        pRollRate = addParam (mpc::choiceParam ("roll_rate", "Roll Rate", kRollNames, 2));
+        pPadShow = show (mpc::choiceParam ("pad_corner", "Pad Corner", { "Off", "Ready", "Top Left", "Top Right", "Low Left", "Low Right" }, 0));
+        show (mpc::floatParam ("pad_x", "Pad X", -100.0f, 100.0f, 0.0f, "", 0));
+        show (mpc::floatParam ("pad_y", "Pad Y", -100.0f, 100.0f, 0.0f, "", 0));
+        show (mpc::floatParam ("pad_press", "Pad Press", 0.0f, 100.0f, 0.0f, "%", 0));
+        for (int l = 0; l < 2; ++l)
+        {
+            const std::string n = std::to_string (l + 1);
+            const int p = addParam (mpc::choiceParam (keep ("lfo" + n + "_shape"), keep ("LFO " + n + " Shape"), kLfoShapes, l ? 5 : 0));
+            addParam (mpc::choiceParam (keep ("lfo" + n + "_rate"), keep ("LFO " + n + " Rate"), kLfoRates, l ? 2 : 4));
+            if (l == 0) pLfo = p;
+        }
+        for (int c = 0; c < kCables; ++c)
+        {
+            const std::string i = "cable" + std::to_string (c + 1), n = "Cable " + std::to_string (c + 1);
+            const int p = addParam (mpc::choiceParam (keep (i + "_from"), keep (n + " From"), kSrcNames, 0));
+            addParam (mpc::choiceParam (keep (i + "_to"), keep (n + " To"), kDstNames, 0));
+            addParam (mpc::floatParam (keep (i + "_amount"), keep (n + " Amount"), -100.0f, 100.0f, 50.0f, "%", 0));
+            if (c == 0) pCable = p;
+        }
+        enableMpe();
+    }
+
+    void readPads()
+    {
+        const bool was = padsOn;
+        padsOn = getBool (pPads);
+        mpc::MpeSettings ms = mpe();
+        if (padsOn) ms.enabled = true;                          // one switch: the corners need per-note input
+        if (ms.enabled != mpeOn) { mpeOn = ms.enabled; pressure = 0; mpeIn.reset(); }
+        mpeIn.setSettings (ms);
+        const mpc::MpePerformance pf = mpePerformance(); pressOn = pf.pressOn; slideOn = pf.slideOn;
+        pads.set (padsOn, getInt (pPadStyle) == 1);
+        engine.setRollBeats (kRollBeats[mpc::clamp (getInt (pRollRate), 0, 5)]);
+        for (int c = 0; c < 4; ++c) job[c] = mpc::clamp (getInt (pCorner + c), 0, (int) kNumPadFx - 1);
+        if (padsOn || was) for (int c = 0; c < 16; ++c) { if (! padsOn) setCorner (c, MpcePads::kNone); else engine.setPadFx (c, corner[c] < 0 ? (int) fxNone : job[corner[c]]); }      // a job may have been swapped
+    }
+    void setCorner (int ch, int c, bool strike = false) { corner[ch] = c; wait[ch] = 0; engine.setPadFx (ch, c < 0 ? (int) fxNone : job[c], strike && c >= 0); }
+    // Slide: the corner under the finger counts once it has stayed there for a moment, so the lines between don't chatter.
+    // Hit: the position may arrive just after the note, so the first corner found counts at once.
+    void followCorner (int ch, int n)
+    {
+        const int now = pads.cornerOn (ch);
+        if (now == corner[ch]) { wait[ch] = 0; return; }
+        if (corner[ch] < 0 || getInt (pPadStyle) == 0 || (wait[ch] += n) >= (int) (0.03 * sr)) setCorner (ch, now, true);
+    }
+    float pressNow() const { return mpeOn ? ! pressOn ? 0.0f : std::max (mpeIn.pressure (padCh), mpeIn.masterPressure()) : pressure; }
+    void showPads (int n)
+    {
+        if ((showWait -= n) > 0) return;
+        showWait = (int) (0.04 * sr);
+        const int c = padsOn ? corner[pads.shownChannel()] : -1;
+        mine (pPadShow, (float) (! padsOn ? kShowOff : c < 0 ? kShowReady : kShowCorner + c));
+        mine (pPadShow + 1, padsOn ? std::round (pads.shownX() * 100) : 0.0f);
+        mine (pPadShow + 2, padsOn ? std::round (pads.shownY() * 100) : 0.0f);
+        mine (pPadShow + 3, padsOn ? std::round (pressNow() * 100) : 0.0f);
+    }
+
+    void readCables()
+    {
+        numPlugged = 0;
+        for (int c = 0; c < kCables; ++c)
+        {
+            const int from = getInt (pCable + 3 * c), to = getInt (pCable + 3 * c + 1); const float amt = get (pCable + 3 * c + 2) * 0.01f;
+            if (from > kSOff && to > kDOff && std::fabs (amt) >= 0.005f) plugged[numPlugged++] = { from, to, amt };
+        }
+        for (int l = 0; l < 2; ++l) { lfoShape[l] = getInt (pLfo + l * 2); lfoBeats[l] = kLfoBeats[mpc::clamp (getInt (pLfo + l * 2 + 1), 0, 7)]; }
+        if (numPlugged == 0) { hitEnv = 0; engine.setModPitch (0); engine.setModSlice (0); engine.setModGain (1); for (float& m : modNow) m = 0; }
+    }
+    float sourceNow (int s) const
+    {
+        switch (s)
+        {
+            case kSLfo1: case kSLfo2: { const int l = s - kSLfo1; return lfo (lfoShape[l], lfoBeats[l], engine.getBeat(), 77u + (uint32_t) l * 1000u); }
+            case kSSeq: { if (! engine.running()) return 0; const double x = engine.getBeat() / (seqLengthSteps (getInt (kSl + gSeqLength)) * seqRateBeats (getInt (kSl + gSeqRate))); return (float) (x - std::floor (x)); }
+            case kSHit: return hitEnv;
+            case kSRandom: return hash01 ((int64_t) hitCount, 4242u) * 2 - 1;
+            case kSPress: return pressNow();
+            case kSPadX: return mpeOn ? mpc::clamp (padsOn ? pads.shownX() : mpeIn.bend (padCh), -1.0f, 1.0f) : 0.0f;
+            case kSPadY: return mpeOn && slideOn ? mpc::clamp (mpeIn.slide (padCh) * 2 - 2 * mpc::dsp::MpeInput::kSlideNeutral, -1.0f, 1.0f) : 0.0f;
+            case kSWheel: return wheel;
+            default: return 0;
+        }
+    }
+    // With cables plugged in, everything they move is worked out every 32 samples.
+    void render (float* L, float* R, int n)
+    {
+        if (numPlugged == 0) { engine.process (L, R, n); return; }
+        for (int from = 0; from < n; from += kModFrames)
+        {
+            const int count = std::min (kModFrames, n - from);
+            const uint32_t t = engine.triggerCount.load (std::memory_order_relaxed);
+            if (t != hitCount) { hitCount = t; hitEnv = 1; } else hitEnv *= std::exp (-(float) count / (0.12f * (float) sr));
+            float to[kNumDst] = {}; bool used[kNumDst] = {};
+            for (int c = 0; c < numPlugged; ++c) { to[plugged[c].to] += plugged[c].amount * sourceNow (plugged[c].from); used[plugged[c].to] = true; }
+            const float k = 1.0f - std::exp (-(float) count / (0.003f * (float) sr));           // 3 ms, so a square LFO doesn't click
+            for (int d = 1; d < kNumDst; ++d)
+            {
+                modNow[d] = d == kDSlice ? to[d] : modNow[d] + k * (to[d] - modNow[d]);
+                const int p = coreTarget (d);
+                if (used[d] && p >= 0) engine.setParam (p, param (kSl + p).toPlain (mpc::clamp (getNormalised (kSl + p) + modNow[d], 0.0f, 1.0f)));
+            }
+            engine.setModPitch (used[kDPitch] ? mpc::clamp (modNow[kDPitch], -2.0f, 2.0f) * 12.0f : 0.0f);
+            engine.setModSlice (mpc::clamp (modNow[kDSlice], -1.0f, 1.0f));
+            engine.setModGain (used[kDVolume] ? mpc::clamp (1.0f + modNow[kDVolume], 0.0f, 2.0f) : 1.0f);
+            engine.process (L + from, R + from, count);
+        }
+    }
+
+    // ------------------------------------------------------------ telling the MPC what the plugin moved itself
+    // The MPC redraws such a value only when it is told, and telling it can wait on its screen: so a thread of its own,
+    // never the audio thread.
+    void mine (int i, float plain)
+    {
+        const float before = getNormalised (i);
+        set (i, plain);
+        if (getNormalised (i) != before && (size_t) i < moved.size()) moved[(size_t) i].store (true, std::memory_order_relaxed);
+    }
+    void screenLoop()
+    {
+        while (! screenQuit.load())
+        {
+            std::this_thread::sleep_for (std::chrono::milliseconds (30));
+            if (! awake.load()) continue;                       // the MPC is still loading us
+            for (size_t i = 0; i < moved.size() && ! screenQuit.load(); ++i) if (moved[i].exchange (false)) notifyHostParameterChanged ((int) i);
+        }
+    }
 
     // ------------------------------------------------------------ presets
     int numPresets() const { return (int) factoryPresets().size() + presets.size(); }
@@ -372,9 +586,9 @@ private:
         for (int i = 0; i < kNumParams; ++i)
         {
             auto it = p.values.find (defs[(size_t) i].id);
-            set (kSl + i, it != p.values.end() ? it->second : defs[(size_t) i].def);
+            mine (kSl + i, it != p.values.end() ? it->second : defs[(size_t) i].def);
         }
-        for (int s = 0; s < kLoops; ++s) set (pSrc[s], (float) (p.builtIn[(size_t) s] >= 0 ? p.builtIn[(size_t) s] + 1 : 0));
+        for (int s = 0; s < kLoops; ++s) mine (pSrc[s], (float) (p.builtIn[(size_t) s] >= 0 ? p.builtIn[(size_t) s] + 1 : 0));
         applying = false;
         presetSeed.store (p.seed);
         poke();
@@ -396,7 +610,7 @@ private:
             const size_t e = x.find ('>', at);
             const std::string tag = x.substr (at, e - at);
             const std::string id = attr (tag, "id"), v = attr (tag, "value");
-            for (int i = 0; i < kNumParams; ++i) if (defs[(size_t) i].id == id) { set (kSl + i, (float) std::atof (v.c_str())); break; }
+            for (int i = 0; i < kNumParams; ++i) if (defs[(size_t) i].id == id) { mine (kSl + i, (float) std::atof (v.c_str())); break; }
             at = e;
         }
         const size_t re = x.find ('>', root);
@@ -417,7 +631,7 @@ private:
             const int s = std::atoi (attr (tag, "slot").c_str());
             if (s < 0 || s >= kLoops || attr (tag, "empty") == "1") continue;
             had[s] = true;
-            if (! attr (tag, "builtIn").empty()) { set (pSrc[s], (float) (std::clamp (std::atoi (attr (tag, "builtIn").c_str()), 0, kNumBuiltIn - 1) + 1)); continue; }
+            if (! attr (tag, "builtIn").empty()) { mine (pSrc[s], (float) (std::clamp (std::atoi (attr (tag, "builtIn").c_str()), 0, kNumBuiltIn - 1) + 1)); continue; }
             const std::vector<uint8_t> pcm = b64decode (attr (tag, "audio"));
             if (pcm.size() < 1024) continue;
             auto lp = std::make_shared<Loop>();
@@ -432,11 +646,11 @@ private:
                 lp->L[i] = a / 32767.0f; lp->R[i] = b / 32767.0f;
             }
             analyseLoop (*lp, 0);
-            set (pSrc[s], (float) kEmbedded);
+            mine (pSrc[s], (float) kEmbedded);
             setSourceLocked (s, lp, kEmbedded, std::string());
             srcDirty.fetch_and (~(1u << s));
         }
-        for (int s = 0; s < kLoops; ++s) if (! had[s]) set (pSrc[s], 0.0f);
+        for (int s = 0; s < kLoops; ++s) if (! had[s]) mine (pSrc[s], 0.0f);
         applying = false;
         presetSeed.store (0); rollReq.store (0);          // keep the preset's own sequence
         editorDirty.store (true);
@@ -582,10 +796,10 @@ private:
     {
         const Step st = engine.seq.get (std::clamp (getInt (pEdit) - 1, 0, kMaxSteps - 1));
         syncing.store (true);
-        set (pStOn, st.on ? 1.0f : 0.0f); set (pStLoop, (float) st.loop); set (pStSlice, (float) (st.slice + 1));
-        set (pStRatchet, (float) st.ratchet); set (pStPitch, (float) st.pitch); set (pStRev, st.reverse ? 1.0f : 0.0f);
-        set (pStFade, st.fade); set (pStSplit, (float) std::min (st.split, 2)); set (pStBus, (float) std::min (st.bus, 2));
-        set (pStLock, st.lock ? 1.0f : 0.0f); set (pStVel, st.vel);
+        mine (pStOn, st.on ? 1.0f : 0.0f); mine (pStLoop, (float) st.loop); mine (pStSlice, (float) (st.slice + 1));
+        mine (pStRatchet, (float) st.ratchet); mine (pStPitch, (float) st.pitch); mine (pStRev, st.reverse ? 1.0f : 0.0f);
+        mine (pStFade, st.fade); mine (pStSplit, (float) std::min (st.split, 2)); mine (pStBus, (float) std::min (st.bus, 2));
+        mine (pStLock, st.lock ? 1.0f : 0.0f); mine (pStVel, st.vel);
         syncing.store (false);
     }
     void writeEditor()
@@ -615,10 +829,11 @@ private:
             default: { x = s; const float t = std::fmod (s * 4.0f, 2.0f); y = t < 1.0f ? t : 2.0f - t; break; }
         }
         setNormalised (px, std::clamp (x, 0.0f, 1.0f)); setNormalised (py, std::clamp (y, 0.0f, 1.0f));
+        moved[(size_t) px].store (true); moved[(size_t) py].store (true);
     }
 
     // ------------------------------------------------------------ visuals
-    void show (int index, int value, int slot) { if (lastVis[slot] != value) { lastVis[slot] = value; set (index, (float) value); } }
+    void show (int index, int value, int slot) { if (lastVis[slot] != value) { lastVis[slot] = value; mine (index, (float) value); } }
     void updateVisuals()
     {
         const int len = seqLengthSteps (getInt (kSl + gSeqLength));
@@ -686,7 +901,20 @@ private:
     mutable std::mutex infoMutex;
     std::mutex workMutex, wakeMutex;
     std::condition_variable wake;
-    std::thread worker;
+    std::thread worker, screen;
+    std::atomic<bool> screenQuit { false }, awake { false };
+    std::vector<std::atomic<bool>> moved;
+    // 1.1 pads and cables (audio thread)
+    int pPads = 0, pPadStyle = 0, pCorner = 0, pRollRate = 0, pPadShow = 0, pLfo = 0, pCable = 0;
+    mpc::dsp::MpeInput mpeIn;
+    MpcePads pads;
+    bool padsOn = false, mpeOn = false, pressOn = true, slideOn = true;
+    int padCh = 0, showWait = 0, numPlugged = 0, job[4] = {}, wait[16] = {}, lfoShape[2] = {};
+    int corner[16] = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+    double lfoBeats[2] = { 4, 1 };
+    float pressure = 0, wheel = 0, hitEnv = 0, modNow[kNumDst] = {};
+    uint32_t hitCount = 0;
+    struct Cable { int from, to; float amount; } plugged[kCables] = {};
     plib::Library presets;
     // visuals
     vis::Spectrum spec;
