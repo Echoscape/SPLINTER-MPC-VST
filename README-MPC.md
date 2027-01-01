@@ -14,16 +14,17 @@ python tools/build.py plugins/splinter
 * The run builds the arm32 and arm64 binaries and assembles the folder **`ECHOSCAPE - VST - Splinter`**.
 * Copy that folder into **`VST2 Plugins`** at the root of the MPC drive, then load Splinter as a plugin instrument on a track.
 
-The touch UI in `skins/` is already built. Only re-run `python plugins/splinter/skin/build_skins.py --sdk .` if you change the parameters, and run `python tools/build.py plugins/splinter --target native` before it.
+The touch UI in `skins/` is already built. `release.sh` redraws the pages of `skin/add_pages.py` and builds everything. Do not run `skin/build_skins.py`: it would overwrite retouched pages.
 
 ## Loops
 
-* **Built-in loops:** each slot (Loop A–D Sound) can use one of the 6 built-ins: Neon Break, Prism Keys, Halo Vox, Riot Bass, Glass Arp, Dust Groove.
-* **Your own WAVs:** Splinter also lists any WAV in these folders at the root of an MPC drive (sub-folders are fine):
+* **Built-in loops:** each slot (Loop A–D Sound) can use one of the 26 built-ins.
+* **LOAD page (F3):** opens any folder on any drive. WAV and MP3.
+* **MY LOOPS and the sound knobs** list what is in these folders (sub-folders are fine), `Splinter Loops/` on any drive, the others on the drive Splinter is on:
   * `Splinter Loops/`
   * `Loops/`
   * `Samples/`
-* **Sample pool:** the SDK gives plugins no direct access to the MPC's sample pool. To use a sample from your project, save or export it to one of those folders.
+* **Sample pool:** the SDK gives plugins no direct access to the MPC's sample pool. To use a sample from your project, save or export it to a drive.
 * **Analysis:** loops up to 30 s are used. Beats, BPM and key are detected as in the desktop version; the info line under each slot shows them.
 * **Background work:** loading, analysis, slicing and ROLL run on a background thread, never in the audio thread.
 
@@ -36,14 +37,14 @@ The touch UI in `skins/` is already built. Only re-run `python plugins/splinter/
 ## PERFORM page (F1)
 
 * **Loops A–D:**
-  * the sound and its info (beats, BPM, key, slices);
+  * the sound, its BPM and key;
   * an on/off switch;
   * a light that flashes when one of its slices plays.
 * **Waveform** of the viewed loop. View Loop "Auto" follows the loop that is playing. Slice points and the playhead are drawn over it.
-* **Sequence:** 32 steps, each showing on, playing and locked. **Tap a step to select it.**
-* **Step editor:** Q-Link 5 picks the step, then Slice (Q6), Loop (Q7), Ratchet (Q8) and Pitch (Q9). Split and Bus are shown too, with On / Rev / Lock switches. The STEP page (F5) has everything, including Fade and Velocity.
+* **Sequence:** 32 steps, each showing its loop's letter, playing and locked. **Tap a step to select it.**
+* **Step editor:** Q-Link 5 picks the step, then Slice (Q6), Loop (Q7), Ratchet (Q8) and Pitch (Q9). Split, Bus and Velocity are there too, with Step / Reverse / Lock switches. The STEP page (F5) also has Fade.
 * **XY pad:**
-  * X = Bus A Cutoff (Q-Link 1), Y = Bus B Delay (Q-Link 2).
+  * The arrows under it choose what it moves. It starts with X = Bus A Cutoff, Y = Bus B Delay. Q-Links 1 and 2 are X and Y.
   * **Q-Link 3 = XY Strip:** one control that moves both. Press TOUCH STRIP until it shows Q-LINK, touch Q-Link 3, then slide.
 
 ## Other pages
@@ -51,15 +52,15 @@ The touch UI in `skins/` is already built. Only re-run `python plugins/splinter/
 | Key | Page |
 |---|---|
 | F2 | SEQ (feel, glitch, density, time mode, key) / SLICE (slice mode, loop sounds, view) |
-| F3 | LOOPS (on, gain, beats, pitch) |
+| F3 | LOAD / LOOPS (on, gain, beats, pitch) |
 | F4 | BUS A / BUS B |
 | F5 | STEP |
 
 ## Presets
 
-* **Factory presets:** the 12 from the desktop version.
+* **Factory presets:** 49; the first 12 are those of the desktop version. Each is a VST program, so the MPC's preset browser lists them.
 * **`.splinter` files:** Splinter also reads files exported from the desktop version. Put them in `Splinter Presets/` at the drive root or in the plugin's `Content/Presets/`. Their embedded audio comes with them, and so do their sequence and settings.
-* **Projects:** an MPC project saves the sequence, the settings, and any embedded audio. A WAV loaded from the drive is saved by its file path.
+* **Projects:** an MPC project saves the sequence, the settings, and any embedded audio. A file loaded from a drive is saved by its path. If its drive is away, the slot says so and the file is looked for every two seconds.
 
 ## Not ported from the desktop
 
@@ -69,7 +70,8 @@ The touch UI in `skins/` is already built. Only re-run `python plugins/splinter/
 
 ## Tested (native build with the SDK's host_sim)
 
-* **host_sim:** 18/18 checks pass across 7 seeds, and again at 48 kHz with 64-sample blocks. The state round-trip passes. The one warning is expected: with the transport playing, the sequence keeps running after all-notes-off.
-* **Presets:** all 12 factory presets render through the MPC wrapper with no NaN.
+* **host_sim:** loads natively and as both ARM builds in an emulator, with 49 programs; timing, MPE and output checks pass. Its state round-trip reports a few differences in 1.2, because it also sets loop sounds that don't exist and presses the LOAD page's buttons at random. `tests/load_test.cpp` does that check with real values.
+* **1.2:** `tests/load_test.cpp` covers the presets, the LOAD page, the XY pad and restoring projects.
+* **Presets:** the first 12 factory presets render through the MPC wrapper with no NaN.
 * **`.splinter` import:** settings, built-in and embedded loops, and the sequence all load. Embedded audio survives a project save/restore.
 * **SDK validator:** clean. The only errors are the missing ARM binaries, which `build.py` makes.

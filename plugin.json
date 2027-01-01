@@ -1,7 +1,7 @@
 {
   "name": "Splinter",
   "manufacturer": "ECHOSCAPE",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "format": "vst2",
   "kind": "instrument",
   "uid": "ESpl",
@@ -11,7 +11,7 @@
   "supportsMPE": true,
   "file32": "VST/splinter-arm32.so",
   "file64": "VST/splinter-arm64.so",
-  "description": "Splinter: slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version. MPCe pad corners roll, reverse or pitch the slice you hold, and six patch cables form a mod matrix.",
+  "description": "Splinter: slice sequencer. Up to four loops (26 built-in ones, or any WAV or MP3 on your drives) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version. MPCe pad corners roll, reverse or pitch the slice you hold, and six patch cables form a mod matrix.",
   "author": "ECHOSCAPE",
   "url": "https://www.thumpermusic.us/",
   "license": "MIT"

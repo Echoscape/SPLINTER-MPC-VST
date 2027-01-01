@@ -27,13 +27,19 @@ Install
 Play
   PERFORM  ROLL builds a new pattern, RE-ROLL changes the current one. Pads from C3 (note 60) up run the sequence,
            pads from note 36 to 59 play single slices. The sequence also follows the MPC's play button.
+           The arrows at the top step through the presets; the MPC's own preset browser lists them too.
+           XY pad: the arrows under it choose what left-right and up-down move, from 28 controls.
+  LOAD     Tap a slot (A to D), then tap a loop: BUILT-IN has 26, MY LOOPS shows your loop folders, DRIVES opens any
+           folder on any drive. WAV and MP3, the first 30 seconds. HEAR IT plays each loop once as you pick it.
+           MY LOOPS: a folder named "Splinter Loops" at the top of any drive, and "Loops" and "Samples" on the
+           drive Splinter is on. A project keeps the file's place, not a copy, so keep the file where it is.
   PADS     For MPCe pads (MPC Live III and XL). Switch MPCe PADS on, and turn MPE on for the track too. The corner
            you strike plays the slice straight, rolled, reversed or an octave up. On a pad that runs the sequence it
            does so to every step. Double-tap a corner to give it another job. HIT keeps the corner you struck,
            SLIDE follows your finger.
   CABLES   Press the PADS key again. The mod matrix: double-tap the left square to choose what moves, double-tap the
            right square to choose what it moves, then drag the cable to set how much. Everything can be automated.
-  Other pages: SEQ and SLICE, LOOPS, BUS A and BUS B, STEP.
+  Other pages: SEQ and SLICE, LOOPS (press the LOAD key again), BUS A and BUS B, STEP.
 
 ECHOSCAPE - https://www.thumpermusic.us
 """

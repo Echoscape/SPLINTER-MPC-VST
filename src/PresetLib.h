@@ -6,6 +6,7 @@
 #include "mpc_plugin.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <dirent.h>
 #include <string>
@@ -32,9 +33,9 @@ inline bool lessCI (const std::string& a, const std::string& b)
     return a.size() < b.size();
 }
 
-inline void find (const std::string& dir, const std::vector<std::string>& exts, std::vector<std::string>& out, int depth = 0)
+inline void find (const std::string& dir, const std::vector<std::string>& exts, std::vector<std::string>& out, int depth = 0, const std::atomic<bool>* stop = nullptr)
 {
-    if (depth > 5 || (int) out.size() >= kMaxFiles) return;
+    if (depth > 5 || (stop && stop->load()) || (int) out.size() >= kMaxFiles) return;
     DIR* d = opendir (dir.c_str());
     if (! d) return;
     std::vector<std::string> files, dirs;
@@ -54,7 +55,7 @@ inline void find (const std::string& dir, const std::vector<std::string>& exts, 
     std::sort (files.begin(), files.end(), lessCI);
     std::sort (dirs.begin(), dirs.end(), lessCI);
     for (auto& f : files) if ((int) out.size() < kMaxFiles) out.push_back (f);
-    for (auto& s : dirs) find (s, exts, out, depth + 1);
+    for (auto& s : dirs) find (s, exts, out, depth + 1, stop);
 }
 
 // the MPC drive root: the folder that holds "VST2 Plugins/<this plugin>"
@@ -75,6 +76,11 @@ struct Library
         find (mpc::contentPath ("Presets"), exts, files);
         const std::string drive = driveRoot();
         if (! drive.empty()) for (const auto& f : driveFolders) find (drive + "/" + f, exts, files);
+    }
+    void add (const std::string& folder, const std::vector<std::string>& exts)
+    {
+        std::vector<std::string> more; find (folder, exts, more);
+        for (auto& f : more) if (std::find (files.begin(), files.end(), f) == files.end()) files.push_back (f);
     }
     int size() const { return (int) files.size(); }
     int wrap (int i) const { const int n = size(); return n <= 0 ? 0 : ((i % n) + n) % n; }

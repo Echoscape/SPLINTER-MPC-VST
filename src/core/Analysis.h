@@ -235,13 +235,22 @@ inline void analyseLoop(Loop& lp, float beatsOverride) {
     detectKey(lp, mono);
 }
 
-// ---------------- built-in procedural loops (120 BPM, 2 bars) ----------------
+} // namespace sl
+#include "MoreLoops.h"
+namespace sl {
+
+// ---------------- built-in procedural loops (the first six: 120 BPM, 2 bars) ----------------
 inline const std::vector<std::string>& builtInNames() {
-    static const std::vector<std::string> v = {"Neon Break", "Prism Keys", "Halo Vox", "Riot Bass", "Glass Arp", "Dust Groove"};
+    static const std::vector<std::string> v = [] {
+        std::vector<std::string> n = {"Neon Break", "Prism Keys", "Halo Vox", "Riot Bass", "Glass Arp", "Dust Groove"};
+        for (const auto& m : moreLoops()) n.push_back(m.name);
+        return n;
+    }();
     return v;
 }
 
 inline std::shared_ptr<Loop> makeBuiltIn(int id, double sr = 44100.0) {
+    if (id >= 6) return makeMore(std::min(id - 6, (int)moreLoops().size() - 1), sr);
     auto lp = std::make_shared<Loop>();
     const double bpm = 120.0, beats = 8.0;
     const int len = int(beats * 60.0 / bpm * sr);
@@ -362,6 +371,14 @@ inline std::shared_ptr<Loop> makeBuiltIn(int id, double sr = 44100.0) {
     }
     float pk = 1e-6f; for (int i = 0; i < len; ++i) pk = std::max({pk, std::fabs(lp->L[(size_t)i]), std::fabs(lp->R[(size_t)i])});
     for (int i = 0; i < len; ++i) { lp->L[(size_t)i] *= 0.89f / pk; lp->R[(size_t)i] *= 0.89f / pk; }
+    return lp;
+}
+
+// A built-in loop, ready to slice. The key of the newer ones is known, so it isn't guessed.
+constexpr int kNumBuiltIn = 26, kFirstTonal = 15;
+inline std::shared_ptr<Loop> readyBuiltIn(int id, double sr = 44100.0) {
+    auto lp = makeBuiltIn(id, sr); analyseLoop(*lp, lp->beats);
+    if (id >= 6) { lp->keyRoot = id < kFirstTonal ? -1 : 9; lp->keyMinor = id >= kFirstTonal; }
     return lp;
 }
 
