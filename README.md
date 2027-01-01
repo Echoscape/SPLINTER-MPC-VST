@@ -1,15 +1,28 @@
 # Splinter by ECHOSCAPE
 
-Splinter: slice sequencer. Up to four loops (built-in or WAVs from the drive) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version.
+Splinter: slice sequencer. Up to four loops (26 built-in ones, or any WAV or MP3 on your drives) are sliced, then ROLL builds new patterns that stay in time and in key. Per-step editing, two FX buses, plays .splinter presets from the desktop version.
 
 ![Splinter](previews/Splinter_PERFORM.png)
 
 | | |
 |---|---|
+| ![LOAD](previews/Splinter_LOAD.png) | |
 | ![SEQ](previews/Splinter_SEQ.png) | ![SLICE](previews/Splinter_SLICE.png) |
 | ![LOOPS](previews/Splinter_LOOPS.png) | ![BUS_A](previews/Splinter_BUS_A.png) |
 | ![BUS_B](previews/Splinter_BUS_B.png) | ![STEP](previews/Splinter_STEP.png) |
 | ![PADS](previews/Splinter_PADS.png) | ![CABLES](previews/Splinter_CABLES.png) |
+
+## New in 1.2
+
+- **Presets in the MPC's preset browser.** All 49 (37 are new) show up there, and your own `.splinter` files too. Before, only "Init" did.
+- **20 more built-in loops**, 26 in all: breaks, trap, house, techno, electro, garage, bass, acid, Rhodes, strings, bells, pads, voices.
+  They share one key, so any of them fit together.
+- **LOAD** (F3): pick a slot, then a loop, from the built-in ones, your loop folders, or any folder on any drive. WAV and MP3.
+- **XY pad**: choose what left-right and up-down move, from 28 controls. Until you change it, it moves what it always did.
+- **PERFORM** redrawn in the colours of the other pages, with bigger words, a name on every box and the loop's letter on every step.
+- A project keeps its edits. The MPC touches a plugin's first parameter whenever it prepares it; in Splinter that is Preset, so the
+  preset could load again over your changes.
+- ROLL pitches loops that have notes by octaves only, so patterns stay in key.
 
 ## New in 1.1
 
@@ -22,10 +35,10 @@ Splinter: slice sequencer. Up to four loops (built-in or WAVs from the drive) ar
 - With the pads off and no cable plugged in, 1.1 plays 1.0 projects exactly as before.
 - The MPC is told about every value the plugin changes itself, so the screen follows.
 
-## Downloads (MPC 1.1.0, Windows 1.0.0)
+## Downloads (MPC 1.2.0, Windows 1.0.0)
 
-- [`ECHOSCAPE-Splinter-v1.1.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Splinter-v1.1.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
-- [`ECHOSCAPE-Splinter-v1.1.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Splinter-v1.1.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
+- [`ECHOSCAPE-Splinter-v1.2.0-MPC-Gen1.zip`](dist/ECHOSCAPE-Splinter-v1.2.0-MPC-Gen1.zip): MPC Live, Live II, One, One+, X, X SE, Key 61/37, Force (32-bit)
+- [`ECHOSCAPE-Splinter-v1.2.0-MPC-Gen2.zip`](dist/ECHOSCAPE-Splinter-v1.2.0-MPC-Gen2.zip): MPC Live III, MPC XL and later (64-bit); effects also load on the MPC Sample
 - [`ECHOSCAPE-Splinter-v1.0.0-Windows-CLAP.zip`](dist/ECHOSCAPE-Splinter-v1.0.0-Windows-CLAP.zip): Windows 64-bit CLAP
 - [`ECHOSCAPE-Splinter-v1.0.0-Windows-VST3.zip`](dist/ECHOSCAPE-Splinter-v1.0.0-Windows-VST3.zip): Windows 64-bit VST3
 
@@ -44,6 +57,8 @@ Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Supp
 Each zip also has an INSTALL.txt.
 
 ## Source
+
+MP3s are read with [dr_mp3](https://github.com/mackron/dr_libs) by David Reid (public domain or MIT-0), in `src/dr_mp3.h`.
 
 Full MPC Plugin SDK project: `src/` (engine and plugin), `skin/` (skin builder), `skins/` (built skin), `ui.json`, `plugin.json`, plus the original notes in `PLUGIN-NOTES.md`. Build with `python3 tools/build.py "plugins/Splinter" --target all` from the SDK.
 

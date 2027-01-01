@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Adds the two pages of 1.1 to skins/: PADS (MPCe pad corners) and CABLES (the mod matrix), both on F6.
+"""Adds the pages of 1.1 to skins/: PADS (MPCe pad corners) and CABLES (the mod matrix), both on F6. Then those of 1.2, see pages_12.py.
 
 skins/ holds the 1.0.1 pages, which were retouched after build_skins.py drew them: do not run build_skins.py over them.
-This script leaves them as they are and can be run again at any time; it replaces only its own two pages.
+This script leaves them as they are and can be run again at any time; it replaces only its own pages.
 Run it after a native build (it reads build/params.json)."""
 import copy
 import json
 import math
 import os
+import re
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import pages_12
 from skinlib import O, bounds, dump_pairs, entry, get, load_pairs, setk, tab
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -352,6 +355,7 @@ def main():
     tabs[:] = [t for t in tabs if get(t, "tabName") not in ("PADS", "CABLES")]
     tabs.append(page("PADS", "page_pads.png", 5, 0, pads, []))
     tabs.append(page("CABLES", "page_cables.png", 5, 1, cables, []))
+    pages_12.build(sys.modules[__name__], tui, data, defs, tabs, P, params)
     for t in tabs:                                             # fixed texts bound to nothing stay blank on the MPC: bind them to parameter 0
         for c in get(get(t, "componentDefinition"), "componentsData"):
             d = get(get(c, "componentData"), "data")
@@ -359,7 +363,10 @@ def main():
                 setk(d, "handleName", "Data")
                 setk(c, "handle remapping", O(("version", 1), ("map", [O(("key", "Data"), ("value", "Parameter 0"))])))
     words = get(data, "replacementStrings")
-    new = {P(p["name"]): p["choices"] for p in params if p["index"] >= index["MPCe Pads"] and p["kind"] in ("choice", "bool") and not p["name"].startswith("MPE")}
+    new = {P(p["name"]): p["choices"] for p in params if (p["index"] >= index["MPCe Pads"] or p["name"] == "Strip Path") and p.get("choices") and not p["name"].startswith("MPE")}
+    # the MPC only sets a radio button's or film's value when it has a word for every position
+    steps = re.compile(r"Edit Step|Vis (Seq|Col|Loop) \d+|Vis Out|Load (Tap|Place)|Load Row Kind \d+")
+    new.update({P(p["name"]): [str(v) for v in range(p["min"], p["max"] + 1)] for p in params if steps.fullmatch(p["name"])})
     words[:] = [w for w in words if get(w, "key") not in new] + [O(("key", k), ("value", v)) for k, v in new.items()]
     open(path, "w").write(dump_pairs(tui) + "\n")
 
@@ -367,12 +374,14 @@ def main():
     ql = load_pairs(path)
     maps = get(get(ql, "Screen Mode Q-Links"), "map")
     maps[:] = [m for m in maps if get(m, "Tab") != 6]
+    pages_12.qlinks(maps, index)
     grid = {1: [["Top Left", "Top Right", "MPCe Pads", "Pad Style"], ["Low Left", "Low Right", "Roll Rate", None], [None] * 4, [None] * 4],
             2: [["Cable %d %s" % (r + 1 + c, q) for c in (0, 3) for q in ("From", "Amount")] for r in range(3)] + [lfos]}
     for sub, rows in grid.items():                             # Q-Link 13-16 is the top row
         cells = {13 + c - 4 * r: index[n] if n else -1 for r, row in enumerate(rows) for c, n in enumerate(row)}
         maps.append(O(("Tab", 6), ("SubTab", sub), ("Bank Direction", "RowTopDown"), ("Q-Links", O(*[("Q-Link %d" % i, cells[i]) for i in range(1, 17)]))))
     open(path, "w").write(dump_pairs(ql) + "\n")
+    pages_12.tidy(OUT, set(re.findall(r'[\w-]+\.png', open(os.path.join(OUT, "TUI.json")).read())) | {"page_03.png"})
 
 
 main()

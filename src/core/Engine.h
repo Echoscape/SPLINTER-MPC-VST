@@ -296,7 +296,7 @@ inline void Engine::roll(uint32_t seed, bool keepLocks) {
             if (havePrev && r.uni() < glitch * 0.35f) { st.loop = prev.loop; st.slice = prev.slice; }     // stutter repeats
             if (r.uni() < glitch * 0.3f) st.ratchet = 2 + int(r.uni() * 3);
             if (r.uni() < glitch * 0.15f) st.reverse = true;
-            if (r.uni() < glitch * 0.15f) { static const int pj[5] = {-12, -5, 5, 7, 12}; st.pitch = pj[r.next() % 5]; }
+            if (r.uni() < glitch * 0.15f) { static const int pj[5] = {-12, -5, 5, 7, 12}; st.pitch = pj[r.next() % 5]; auto lp = getLoop(st.loop); if (lp && lp->keyRoot >= 0) st.pitch = st.pitch < 0 ? -12 : 12; }   // loops with notes only jump by octaves, which stays in key
             if (r.uni() < 0.2f) st.split = 1 + int(r.uni() * 2);
             if (r.uni() < 0.18f) st.bus = 1 + int(r.uni() * 2);
             if (r.uni() < 0.15f) st.fade = 0.3f + r.uni() * 0.6f;
